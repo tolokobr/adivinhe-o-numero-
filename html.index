@@ -1,0 +1,88 @@
+import random
+
+def mostrar_cabecalho():
+    print("\n" + "="*40)
+    print("      BEM-VINDO AO DESAFIO 1 AO 100!      ")
+    print("="*40)
+
+def obter_palpite(tentativa_atual, total_tentativas):
+    while True:
+        try:
+            entrada = input(f"\n[{tentativa_atual}/{total_tentativas}] Digite seu palpite (1-100): ")
+            palpite = int(entrada)
+            
+            if 1 <= palpite <= 100:
+                return palpite
+            else:
+                print("⚠️  Erro: O número deve estar entre 1 e 100.")
+        except ValueError:
+            print("⚠️  Erro: Entrada inválida! Digite apenas números inteiros.")
+
+def calcular_temperatura(distancia):
+    if distancia <= 5:
+        return "PEGANDO FOGO 🔥"
+    elif distancia <= 10:
+        return "Quente 😅"
+    elif distancia <= 20:
+        return "Morno 🙂"
+    else:
+        return "Frio 🥶"
+
+def jogar():
+    mostrar_cabecalho()
+    
+    # Seleção de Dificuldade (Bônus)
+    print("Dificuldades: [1] Fácil (10 tent.) | [2] Normal (6 tent.) | [3] Difícil (4 tent.)")
+    escolha = input("Escolha: ")
+    if escolha == '1': limite_tentativas = 10
+    elif escolha == '3': limite_tentativas = 4
+    else: limite_tentativas = 6
+
+    numero_secreto = random.randint(1, 100)
+    historico = []
+    pontuacao = 100
+    ganhou = False
+
+    for t in range(1, limite_tentativas + 1):
+        palpite = obter_palpite(t, limite_tentativas)
+        historico.append(palpite)
+        
+        distancia = abs(numero_secreto - palpite)
+        
+        if palpite == numero_secreto:
+            print(f"\n✨ BRABO DEMAIS! Você acertou o número {numero_secreto}!")
+            print(f"Sua pontuação final: {pontuacao} pontos.")
+            ganhou = True
+            break
+        
+        # Dicas obrigatórias e Bônus de Temperatura
+        direcao = "MAIOR" if palpite < numero_secreto else "MENOR"
+        temp = calcular_temperatura(distancia)
+        
+        print(f"DICA: O número secreto é {direcao} que {palpite}.")
+        print(f"STATUS: {temp}")
+        
+        pontuacao -= 15 # Sistema de Pontos (Bônus)
+        if pontuacao < 0: pontuacao = 0
+
+    if not ganhou:
+        print("\n" + "X"*40)
+        print(f"GAME OVER! O número era {numero_secreto}.")
+        print("X"*40)
+
+    # Histórico (Bônus)
+    print(f"Seus palpites foram: {historico}")
+
+def main():
+    while True:
+        jogar()
+        # Perguntar se quer jogar de novo (Bônus)
+        dnv = input("\nQuer tentar de novo? (s/n): ").lower()
+        if dnv != 's':
+            print("Obrigado por jogar! Até a próxima.")
+            break
+
+if __name__ == "__main__":
+    main()
+
+# Código gerado para fins educacionais.
